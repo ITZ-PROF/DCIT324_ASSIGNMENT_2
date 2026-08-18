@@ -35,9 +35,7 @@ export default function WorkoutList({ navigation }) {
     <SafeAreaView style={styles.screen}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 80 }}>
       <View style={styles.topBar}>
-        <TouchableOpacity style={styles.iconCircle}><MaterialIcons name="chevron-left" size={20} color="#0F172A"/></TouchableOpacity>
         <Text style={styles.topTitle}>Workouts</Text>
-        <TouchableOpacity style={styles.iconCircle}><MaterialIcons name="more-vert" size={20} color="#0F172A"/></TouchableOpacity>
       </View>
 
       <PromoCard title={`Flat 50%\nDiscount`} subtitle={'Shape your body with\npump house'} image={image1} />
@@ -73,8 +71,8 @@ export default function WorkoutList({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#FFFFFF' },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: 10, paddingBottom: 6 },
+  screen: { flex: 1, backgroundColor: '#FFFFFF', paddingTop: 40 },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: 30, paddingBottom: 6 },
   iconCircle: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, borderColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' },
   topTitle: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontWeight: '800', fontSize: 18, color: '#0F172A' },
   centerBlock: { alignItems: 'center', marginTop: 18, marginHorizontal: 24 },

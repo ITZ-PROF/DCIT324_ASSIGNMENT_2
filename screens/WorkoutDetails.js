@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, SafeAreaView, StyleSheet } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 
-export default function WorkoutDetails({ route }) {
+export default function WorkoutDetails({ route, navigation }) {
   const { workout } = route.params;
   const [started, setStarted] = useState(false);
   const [remaining, setRemaining] = useState(0);
@@ -28,7 +29,9 @@ export default function WorkoutDetails({ route }) {
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.topArea}>
-        <View style={styles.backCircle} />
+        <TouchableOpacity style={styles.backCircle} onPress={() => navigation.goBack()}>
+          <MaterialIcons name="chevron-left" size={20} color="#0F172A" />
+        </TouchableOpacity>
         <Image source={workout.image} style={styles.portrait} />
 
         <View style={styles.chipsRow}>
@@ -71,7 +74,7 @@ const styles = StyleSheet.create({
      alignItems: 'center', 
      paddingTop: 28, 
      paddingBottom: 8 },
-  backCircle: { position: 'absolute', left: 20, top: 40, width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: 'rgba(15,23,42,0.08)' },
+  backCircle: { position: 'absolute', left: 20, top: 40, width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: 'rgba(15,23,42,0.08)', alignItems: 'center', justifyContent: 'center' },
   portrait: { width: 160, height: 160, borderRadius: 80, borderWidth: 4, borderColor: '#FFF1F3', marginTop: 6 },
   chipsRow: { flexDirection: 'row', marginTop: 12 },
   pill: { backgroundColor: '#FFFFFF', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, marginHorizontal: 6, elevation: 1 },
